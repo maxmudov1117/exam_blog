@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tahrirlash</title>
+</head>
+<body>
+<form method="post">
+  {% csrf_token %}
+  <label for="title">Title</label>
+  <input type="text" id="title" value="{{ article.title }}" name="title">
+  <br>
+  <label for="context">Context</label>
+  <input type="text" id="context" value="{{ article.context }}" name="context">
+  <br>
+  <label for="tag">Tags</label>
+  <input type="text" id="tag" value="{{ article.tags }}" name="tags">
+  <br>
+  <button type="submit">Saqlash</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan o'tish</title>
+</head>
+<body>
+<form method="post">
+  {% csrf_token %}
+    <label for="username">username</label>
+    <input type="text" id="username" name="username">
+    <br>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <br>
+    <label for="password1">Password again</label>
+    <input type="password" id="password1" name="password1">
+    <button type="submit">Log in</button>
+    <a href="{% url 'login' %}">Log in</a>
+</form>
+</body>
+</html>

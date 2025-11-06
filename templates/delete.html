@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete</title>
+</head>
+<body>
+<h1>{{ article.title }} maqolasini o'chirishni tasdiqlash</h1>
+<form method="post">
+  {% csrf_token %}
+  <button>Ok</button>
+  <button><a href="{% url 'home' %}">
+  Cancel
+</a></button>
+</form>
+</body>
+</html>

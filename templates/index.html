@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bosh sahifa</title>
+</head>
+<body>
+<h1>{{request.user}}</h1>
+<a href="{% url 'logout' %}">Log out</a>
+<h1>hello</h1>
+<h2>Hamma artikllar</h2>
+{% for article in articles %}
+<a href="{% url 'article-details' article.slug %}" >
+    <p>{{ article.title }}</p>
+    <a href="{% url 'article-edit' article.slug %}">Edit</a>
+    <a href="{% url 'article-delete' article.slug %}">Delete</a>
+</a>
+
+{% endfor %}
+<br><br>
+<h2>Article Qo'shish</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title">
+    <br>
+    <label for="context">Context</label>
+    <input type="text" id="context" name="context">
+    <br>
+    <label for="tag">Tags</label>
+    <input type="text" id="tag" name="tags">
+    <br>
+    <button type="submit">Saqlash</button>
+</form>
+</body>
+</html>
